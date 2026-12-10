@@ -1,17 +1,25 @@
+# Made by Minesian. Github: github.com/Minesian
+
 # Nullify
 unit1 = None
 temp = None
 unit2 = None
 
 # the converter
-def converter(unit1, temp, unit2):
+def converter():
 
-# variables
+# unit1
     unit1 = input("Unit: (C/F/K): " ).upper()
-    temp = float(input("Temperature: " ))
-    unit2 = input("Convert to: (C/F/K): " ).upper()
+    if unit1 not in ["C", "F", "K"]:
+        print("Invalid unit. Please enter C, F, or K.")
+        return
 
-# impossible temperatures
+# temp
+    try:
+        temp = float(input("Temperature: " ))
+    except ValueError:
+        print("Invalid number.")
+        return
     if unit1 == "K" and temp < 0:
         print("Kelvin temperature can't be lower than 0.")
         return
@@ -21,9 +29,10 @@ def converter(unit1, temp, unit2):
     elif unit1 == "F" and temp < -459.67:
         print("Farenheit temperatures can't be lower than -459.67.")
         return
-    
-# invalid variable
-    if unit1 not in ["C", "F", "K"] or unit2 not in ["C", "F", "K"]:
+
+# unit2
+    unit2 = input("Convert to: (C/F/K): " ).upper()
+    if unit2 not in ["C", "F", "K"]:
         print("Invalid unit. Please enter C, F, or K.")
         return
 
@@ -31,7 +40,7 @@ def converter(unit1, temp, unit2):
     if unit1 == "C":    
         if unit2 == "F":
             result = (temp * 9/5) + 32
-        elif unit1 == "C" and unit2 == "K":
+        elif unit2 == "K":
             result = temp + 273.15
         else:
             result = temp
@@ -55,15 +64,22 @@ def converter(unit1, temp, unit2):
             result = temp
     print(f"{round(result, 2)} {unit2}")
 
-converter(unit1, temp, unit2)
+#redo
+running = True
 
-# redo
-while True:
-        recon = input("Convert again? (y/n): ")
-        if recon == "y":
-            converter(unit1, temp, unit2)
-        elif recon == "n":
+while running:
+
+    converter()
+
+    while True:
+        again = input("Replay? (y/n): ")
+        if again == "y":
+            break
+
+        if again == "n":
+            running = False
             print("Done.")
             break
+
         else:  
             print("Invalid input. Please enter 'y' or 'n'.")
